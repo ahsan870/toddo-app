@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - .NET Core</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrapper">
+        <header class="app-header">
+            <div class="header-content">
+                <div class="header-title">
+                    <svg class="header-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <h1>Task Manager</h1>
+                </div>
+                <p class="header-subtitle">Organize your work efficiently</p>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <div class="container">
+                <section class="todo-form-section">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2 class="card-title">Create New Task</h2>
+                            <p class="card-subtitle">Add a new item to your task list</p>
+                        </div>
+                        <form id="todoForm" class="todo-form">
+                            <div class="form-group">
+                                <label for="titleInput" class="form-label">Task Title</label>
+                                <input 
+                                    type="text" 
+                                    id="titleInput" 
+                                    class="form-input"
+                                    placeholder="What needs to be done?"
+                                    required
+                                    autocomplete="off"
+                                >
+                            </div>
+                            <div class="form-group">
+                                <label for="descriptionInput" class="form-label">Description <span class="optional">(Optional)</span></label>
+                                <textarea 
+                                    id="descriptionInput" 
+                                    class="form-textarea"
+                                    placeholder="Add any additional details..."
+                                    rows="3"
+                                ></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="dueDateInput" class="form-label">Due Date <span class="optional">(Optional)</span></label>
+                                    <input 
+                                        type="date" 
+                                        id="dueDateInput" 
+                                        class="form-input"
+                                    >
+                                </div>
+                                <div class="form-group">
+                                    <label for="dueTimeInput" class="form-label">Due Time <span class="optional">(Optional)</span></label>
+                                    <input 
+                                        type="time" 
+                                        id="dueTimeInput" 
+                                        class="form-input"
+                                    >
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <span class="btn-icon">+</span>
+                                Add Task
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <section class="todos-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Your Tasks</h2>
+                        <span id="todoCount" class="todo-count">0 tasks</span>
+                    </div>
+                    <div id="todosContainer" class="todos-container">
+                        <div class="empty-state">
+                            <svg class="empty-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 11L12 14L22 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V5C3 4.46957 3.21071 3.96086 3.58579 3.58579C3.96086 3.21071 4.46957 3 5 3H16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <h3 class="empty-title">No tasks yet</h3>
+                            <p class="empty-description">Create your first task to get started</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js?v=2"></script>
+</body>
+</html>
+
